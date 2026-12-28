@@ -1,0 +1,12 @@
+node_modules
+dist
+
+.env
+
+uploads
+
+client
+client.tmp
+
+__pycache__
+_backup_original
