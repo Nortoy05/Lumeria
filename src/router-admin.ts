@@ -6,6 +6,9 @@ import makeUploader from "./libs/utils/uploader";
 /** Shop */
 routerAdmin.get("/", shopController.goHome);
 routerAdmin
+.get("/login", shopController.getLogin)
+.post("/login", shopController.processLogin);
+routerAdmin
 .get("/signup", shopController.getSignup)
 .post("/signup",
     makeUploader("members").single("memberImage"),

@@ -1,7 +1,7 @@
 import { NextFunction, Request, Response } from "express";
 import { T } from "../libs/types/common";
 import MemberService from "../models/Member.service";
-import { AdminRequest, MemberInput } from "../libs/types/member";
+import { AdminRequest, LoginInput, MemberInput } from "../libs/types/member";
 import { MemberType } from "../libs/enums/member.enum"
 import Errors, { HttpCode, Message } from "../libs/Errors";
  
@@ -28,6 +28,38 @@ shopController.getSignup = (req: Request, res: Response) => {
         res.redirect("/admin");
     }
 };
+
+shopController.getLogin = (req: Request, res: Response) => {
+    try {
+        console.log("getLogin");
+        res.render("login");
+    } catch (err) {
+        console.log("Error, getLogin:", err);
+        res.redirect("/admin");
+    }
+};
+
+shopController.processLogin = async (req: AdminRequest, res: Response) => {
+    try {
+        console.log("processLogin");
+
+        const input : LoginInput = req.body;
+        const result = await memberService.processLogin(input);
+
+        req.session.member = result;
+        req.session.save( function () {
+            res.redirect("/admin/product/all");
+        });
+    } catch (err) {
+        console.log("Error, processLogin:", err);
+        const message =
+        err instanceof Errors ? err.message : Message.SOMETHING_WENT_WRONG;
+        res.send(
+            `<script>alert("${message}"); window.location.replace("/admin/login")</script>`
+        );
+    }
+};
+
 
 shopController.processSignup = async (req: AdminRequest, res: Response) => {
     try {
