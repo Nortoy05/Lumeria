@@ -1,0 +1,15 @@
+import { NextFunction, Request, Response } from "express";
+import { T } from "../libs/types/common";
+const shopController: T = {};
+shopController.goHome = (req: Request, res: Response) => {
+    try {
+        console.log("goHome");
+        res.render("home");
+        // send | json | redirect | end | render
+    } catch (err) {
+        console.log("Error, goHome:", err);
+        res.redirect("/admin"); 
+    }
+};
+
+export default shopController;
