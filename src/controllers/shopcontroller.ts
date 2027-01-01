@@ -87,6 +87,18 @@ shopController.processSignup = async (req: AdminRequest, res: Response) => {
         );
     }
 };
+shopController.logout = async (req: AdminRequest, res: Response) => {
+    try {
+        console.log("logout");
+        req.session.destroy(function () {
+            res.redirect("/admin");
+        });
+    } catch (err) {
+        console.log("Error, logout:", err);
+        res.redirect("/admin");
+    }
+};
+
 shopController.checkAuthSession = async (req: AdminRequest, res: Response) => {
     try {
         console.log("checkAuthSession");

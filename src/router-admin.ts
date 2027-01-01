@@ -14,6 +14,7 @@ routerAdmin
     makeUploader("members").single("memberImage"),
     shopController.processSignup
 );
+routerAdmin.get("/logout", shopController.logout);
 routerAdmin.get("/check-me", shopController.checkAuthSession);
 
 
